@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>庞心瑜 | 个人主页</title>
+    
+    <!-- Google Fonts: Outfit for sleek headings, Inter for high-quality body copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Custom Variables for Clean Tokens */
+        :root {
+            --color-bg-cream: #FAF9F6;
+            --color-bg-gray: #E5E7EB;
+            --color-text-dark: #374151;
+            --color-text-muted: rgba(55, 65, 81, 0.7);
+            --color-accent-sage: #A7BEA9;
+            --color-accent-hover: #96ad98;
+            --color-accent-light: rgba(167, 190, 169, 0.15);
+            
+            --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            
+            --damping-transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+        }
+
+        /* Basic Styles & Resets */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-cream);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 3D Particles Interactive Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none; /* Mouse repulse handled by window listener in particlesJS */
+        }
+
+        /* Glassmorphic Sticky Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 8%;
+            z-index: 100;
+            background: rgba(250, 249, 246, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 65, 81, 0.05);
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-text-dark);
+            font-family: var(--font-heading);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 50%;
+            background-color: var(--color-accent-sage);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-text-dark);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Layout Main Containers */
+        section {
+            position: relative;
+            z-index: 10;
+            padding: 140px 12% 100px 12%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            color: var(--color-text-dark);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--color-accent-sage);
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 400;
+        }
+
+        /* Section 1: 关于我 (#about) */
+        #about {
+            background-color: var(--color-bg-cream);
+            align-items: center;
+            text-align: center;
+            padding-top: 160px;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin-bottom: 30px;
+        }
+
+        .avatar-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-accent-sage);
+            box-shadow: 0 12px 30px rgba(167, 190, 169, 0.25);
+            transition: var(--damping-transition);
+        }
+
+        .avatar-container:hover .avatar-circle {
+            transform: scale(1.04) translateY(-4px);
+            box-shadow: 0 20px 40px rgba(167, 190, 169, 0.4);
+        }
+
+        .hero-name {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-text-dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-meta {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            margin-bottom: 25px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* Contact Pill Bar (胶囊样式 UI 框) */
+        .contact-pill-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(167, 190, 169, 0.35);
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .contact-pill:hover {
+            background: rgba(167, 190, 169, 0.12);
+            border-color: var(--color-accent-sage);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(167, 190, 169, 0.15);
+        }
+
+        .contact-pill svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--color-accent-sage);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-pill:hover svg {
+            transform: scale(1.15);
+        }
+
+        /* Core Personality Card */
+        .personality-box {
+            max-width: 780px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-left: 4px solid var(--color-accent-sage);
+            border-right: 1px solid rgba(0, 0, 0, 0.02);
+            border-top: 1px solid rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+            border-radius: 4px 24px 24px 4px;
+            padding: 35px 40px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .personality-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .personality-box-title {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-accent-sage);
+            margin-bottom: 12px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .personality-box-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(167, 190, 169, 0.2);
+        }
+
+        .personality-desc {
+            font-size: 1.06rem;
+            color: var(--color-text-dark);
+            line-height: 1.8;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Section 2: 技术打磨与认知 (#skills) */
+        #skills {
+            background-color: var(--color-bg-gray);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 24px;
+            padding: 40px;
+            transition: var(--damping-transition);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.02);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(167, 190, 169, 0.22);
+            border-color: var(--color-accent-sage);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon-container {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(167, 190, 169, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon-container {
+            background: var(--color-accent-sage);
+        }
+
+        .skill-icon-container svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--color-accent-sage);
+            transition: fill 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon-container svg {
+            fill: #FAF9F6;
+        }
+
+        .skill-title {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+        }
+
+        .skill-desc {
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: rgba(55, 65, 81, 0.85);
+        }
+
+        /* Section 3: 多元爱好与开源愿景 (#vision) */
+        #vision {
+            background-color: var(--color-bg-cream);
+        }
+
+        .subsection-title {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin: 40px 0 25px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .subsection-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            border-radius: 4px;
+            background-color: var(--color-accent-sage);
+        }
+
+        /* Hobbies Photo-Text Grid */
+        .hobbies-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .hobby-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 28px;
+            padding: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.01);
+            transition: all 0.3s ease;
+        }
+
+        .hobby-row:hover {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .hobby-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .hobby-img-wrapper {
+            flex: 1;
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .hobby-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .hobby-img-wrapper:hover .hobby-img {
+            transform: scale(1.06);
+        }
+
+        .hobby-content {
+            flex: 1.2;
+            padding: 20px;
+        }
+
+        .hobby-name {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+        }
+
+        .hobby-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(55, 65, 81, 0.85);
+        }
+
+        /* Highlight text styling */
+        .highlight-text {
+            color: var(--color-accent-sage);
+            font-weight: 700;
+        }
+
+        /* Open Source Vision List - matching the user reference image */
+        .vision-list {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .vision-item {
+            padding-left: 28px;
+            border-left: 4px solid rgba(167, 190, 169, 0.35); /* Transparent sage green */
+            transition: border-left-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .vision-item:hover {
+            border-left-color: var(--color-accent-sage); /* Highlight with same green on hover! */
+            transform: translateX(6px);
+        }
+
+        .vision-item-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .vision-item-desc {
+            font-size: 1.08rem;
+            line-height: 1.7;
+            color: rgba(55, 65, 81, 0.9);
+            font-weight: 400;
+        }
+
+        /* Section 4: 底部联络区 & Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            background-color: var(--color-bg-gray);
+            padding: 90px 10% 80px 10%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .footer-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        /* Physical Damping Sliding Buttons (物理阻尼感 & Hover 滑动切换) */
+        .damping-btn-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hover-slide-btn {
+            position: relative;
+            overflow: hidden;
+            height: 58px;
+            width: 270px; /* Slightly wider for longer text contents */
+            background-color: var(--color-accent-sage);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(167, 190, 169, 0.22);
+            transition: var(--damping-transition);
+            padding: 0; /* Clear all default button padding */
+            display: inline-block; /* Inline-block container to house block-level text-wrapper */
+            vertical-align: middle;
+        }
+
+        .btn-text-wrapper {
+            display: block; /* Pure block display to prevent flex shrinking! */
+            width: 100%;
+            height: 116px; /* Exactly 58px * 2 */
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateY(0);
+        }
+
+        .hover-slide-btn:hover .btn-text-wrapper {
+            transform: translateY(-58px); /* Translate by exact height of front item */
+        }
+
+        .btn-text-front,
+        .btn-text-back {
+            height: 58px; /* Fixed, matching the parent height precisely */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1.02rem;
+            letter-spacing: 0.05em;
+            color: #374151;
+            margin: 0;
+            padding: 0;
+        }
+
+        .btn-text-back {
+            background-color: #92ad94;
+            color: #FAF9F6;
+            font-size: 0.96rem;
+            font-family: var(--font-body);
+            letter-spacing: 0;
+        }
+
+        .hover-slide-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #374151;
+        }
+        
+        .btn-text-back svg {
+            fill: #FAF9F6;
+        }
+
+        /* Physical elastic bounds */
+        .hover-slide-btn:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(167, 190, 169, 0.4);
+        }
+
+        .hover-slide-btn:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 4px 8px rgba(167, 190, 169, 0.15);
+        }
+
+        /* Footer copyrights */
+        .copyright {
+            font-size: 0.9rem;
+            color: rgba(55, 65, 81, 0.5);
+            font-weight: 400;
+            margin-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding-top: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Responsiveness adjustments */
+        @media (max-width: 900px) {
+            header {
+                padding: 0 5%;
+                height: 70px;
+                justify-content: center;
+            }
+            nav {
+                gap: 25px;
+            }
+            section {
+                padding: 110px 6% 80px 6%;
+            }
+            .hobby-row, .hobby-row.reverse {
+                flex-direction: column;
+                gap: 30px;
+                padding: 20px;
+            }
+            .hobby-img-wrapper {
+                width: 100%;
+                height: 240px;
+            }
+            .hobby-content {
+                padding: 0 10px;
+                text-align: center;
+            }
+            .hero-name {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Interactive Background -->
+    <div id="particles-js"></div>
+
+    <!-- Transparent Frosted Header -->
+    <header>
+        <nav>
+            <a href="#about" class="nav-link">关于我</a>
+            <a href="#skills" class="nav-link">技术认知</a>
+            <a href="#vision" class="nav-link">愿景与爱好</a>
+        </nav>
+    </header>
+
+    <!-- SECTION 1: 关于我 -->
+    <section id="about">
+        <div class="avatar-container">
+            <img src="avatar.jpg" alt="庞心瑜" class="avatar-circle">
+        </div>
+        
+        <h1 class="hero-name">庞心瑜</h1>
+        <p class="hero-meta">19岁 · 长春大学旅游学院大二在读</p>
+        
+        <!-- Contact Capsules Bar (首屏联络区胶囊样式 UI 框) -->
+        <div class="contact-pill-container">
+            <a href="mailto:pangxy_2389@qq.com" class="contact-pill">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                QQ邮箱 (pangxy_2389@qq.com)
+            </a>
+            <a href="mailto:pangxinyu2389@gmail.com" class="contact-pill">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21.386 6.087l-7.79 6.273c-.96.772-2.232.772-3.192 0L2.614 6.087A3.01 3.01 0 0 1 5.3 5h13.4c1.144 0 2.128.643 2.686 1.087zM22 8.654l-8.243 6.64c-1.026.827-2.488.827-3.514 0L2 8.654V17a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V8.654z"/>
+                </svg>
+                Gmail邮箱 (pangxinyu2389@gmail.com)
+            </a>
+            <a href="tel:19729292284" class="contact-pill">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                电话 (19729292284)
+            </a>
+        </div>
+
+        <!-- Core Personality Container -->
+        <div class="personality-box">
+            <div class="personality-box-title">核心性格</div>
+            <div class="personality-desc">
+                我是一个<span class="highlight-text">天生谨慎且敬畏规则</span>的人，对未知的 Bug 抱有极高的警惕。在开发中，我更倾向于“先理清底层逻辑再动手”。我厌倦了没头绪的自我研究。想进入魔塔，是因为我渴望更直观、不绕弯子的技术交流。
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: 技术打磨与认知 -->
+    <section id="skills">
+        <h2 class="section-title">技术打磨与认知</h2>
+        <p class="section-subtitle">目前仍在夯实基础的阶段。注重培养工程规范。</p>
+        
+        <div class="skills-grid">
+            <!-- Card 1: Java Web -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon-container">
+                        <!-- Custom Java/Web SVG Icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title">Java Web</h3>
+                </div>
+                <p class="skill-desc">严格遵循 DAO 模式与 p_ang 包命名规范，确保底层架构严谨。</p>
+            </div>
+
+            <!-- Card 2: STM32 Hardware -->
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon-container">
+                        <!-- Custom STM32/Microcontroller SVG Icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="skill-title">STM32 硬件</h3>
+                </div>
+                <p class="skill-desc">通过 Proteus 仿真探究硬件中断与时序，痴迷理解信号底层交互本质。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 多元爱好与开源愿景 -->
+    <section id="vision">
+        <h2 class="section-title">多元爱好与开源愿景</h2>
+        
+        <div class="subsection-title">生活节奏与编程逻辑</div>
+        
+        <!-- Alternating Hobbies Container -->
+        <div class="hobbies-container">
+            <!-- Hobby 1: 二胡 -->
+            <div class="hobby-row">
+                <div class="hobby-img-wrapper">
+                    <img src="erhu.png" alt="二胡演奏/乐器细节" class="hobby-img">
+                </div>
+                <div class="hobby-content">
+                    <h3 class="hobby-name">二胡深造</h3>
+                    <p class="hobby-description">多年的乐器沉淀，培养了我对音准极度敏锐的直觉，这也转化为了代码排错的耐心与定力。</p>
+                </div>
+            </div>
+
+            <!-- Hobby 2: 花样跳绳 -->
+            <div class="hobby-row reverse">
+                <div class="hobby-img-wrapper">
+                    <img src="jumprope.png" alt="跳绳/动感健身" class="hobby-img">
+                </div>
+                <div class="hobby-content">
+                    <h3 class="hobby-name">花样跳绳</h3>
+                    <p class="hobby-description">从基础跳跃到复杂花样的组合，让我深刻体会到“用基础模块组合出灵活多变结果”的逻辑，这与构建系统架构的思维如出一辙。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="subsection-title">开源愿景</div>
+        
+        <!-- Open Source Vision List -->
+        <div class="vision-list">
+            <!-- Vision 1 -->
+            <div class="vision-item">
+                <h4 class="vision-item-title">规范先行</h4>
+                <p class="vision-item-desc">不断规范代码习惯，为社区提供整洁的微薄贡献。</p>
+            </div>
+
+            <!-- Vision 2 -->
+            <div class="vision-item">
+                <h4 class="vision-item-title">AI 落地探索</h4>
+                <p class="vision-item-desc">尝试将魔塔的模型能力落地到真实的逻辑处理场景中。</p>
+            </div>
+
+            <!-- Vision 3 -->
+            <div class="vision-item">
+                <h4 class="vision-item-title">拒绝低效重复</h4>
+                <p class="vision-item-desc">期待在社区高质量的对话中，完成自我快速进化。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: 底部联络区 -->
+    <footer>
+        <h2 class="footer-title">期待与您坦诚交流</h2>
+        <p class="footer-subtitle">寻找能共同探索底层逻辑、拒绝弯路的工程伙伴。</p>
+        
+        <!-- Physical Damping Buttons (Hover slides accounts) -->
+        <div class="damping-btn-container">
+            <!-- QQ Email sliding button -->
+            <button class="hover-slide-btn">
+                <span class="btn-text-wrapper">
+                    <span class="btn-text-front">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        QQ 邮箱
+                    </span>
+                    <span class="btn-text-back">
+                        <svg viewBox="0 0 24 24" style="margin-right: 5px;">
+                            <path d="M16 1H8C6.9 1 6 1.9 6 3V21C6 22.1 6.9 23 8 23H16C17.1 23 18 22.1 18 21V3C18 1.9 17.1 1 16 1ZM12 21C11.17 21 10.5 20.33 10.5 19.5C10.5 18.67 11.17 18 12 18C12.83 18 13.5 18.67 13.5 19.5C13.5 20.33 12.83 21 12 21ZM16 16H8V5H16V16Z"/>
+                        </svg>
+                        pangxy_2389@qq.com
+                    </span>
+                </span>
+            </button>
+
+            <!-- Phone sliding button -->
+            <button class="hover-slide-btn">
+                <span class="btn-text-wrapper">
+                    <span class="btn-text-front">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        手机号码
+                    </span>
+                    <span class="btn-text-back">
+                        <svg viewBox="0 0 24 24" style="margin-right: 5px;">
+                            <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        19729292284
+                    </span>
+                </span>
+            </button>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 庞心瑜. All rights reserved. 奶白与冷灰交替，极简克制开发。
+        </div>
+    </footer>
+
+    <!-- Particles.js CDN Library -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    
+    <script>
+        /* ParticlesJS Custom Setup with Enhanced Highly Visible Water Ripple Repulse */
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 110, /* Increased density for highly noticeable connection grid */
+                    "density": {
+                        "enable": true,
+                        "value_area": 850
+                    }
+                },
+                "color": {
+                    "value": "#A7BEA9"
+                },
+                "shape": {
+                    "type": "circle"
+                },
+                "opacity": {
+                    "value": 0.55, /* Stronger visual presence */
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 1,
+                        "opacity_min": 0.25,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 4.5, /* Slightly larger particles for clear visibility */
+                    "random": true,
+                    "anim": {
+                        "enable": true,
+                        "speed": 2,
+                        "size_min": 1.5,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 130,
+                    "color": "#A7BEA9",
+                    "opacity": 0.35, /* Highly visible connections */
+                    "width": 1.6
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2.2, /* More dynamic floating motion */
+                    "direction": "none",
+                    "random": true,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "window", /* Tracks mouse across full screen regardless of text overlays */
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "repulse": {
+                        "distance": 180, /* Massive water ripple push distance, making the effect incredibly clear! */
+                        "duration": 0.45
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
